@@ -23,6 +23,12 @@ def validate(text: str) -> None:
         raise ValueError(
             f"entry is {len(text)} characters, over the {MAX_CHARS}-character limit"
         )
+    # The popup must name the restart it is forcing; a line that only
+    # jokes about updates without the restart demand is off-brief.
+    if "restart" not in text.lower():
+        raise ValueError("entry must be a restart-required popup line")
+    if text != text.strip():
+        raise ValueError("entry must not carry leading or trailing whitespace")
 
 
 def main() -> int:
